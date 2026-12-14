@@ -158,6 +158,20 @@ Neon usa el ConPTY de Windows Terminal (`conpty.dll` + `OpenConsole.exe`) si est
 
 </details>
 
+### Linux
+
+Neon también funciona en Linux (X11 o Wayland). No hay instalador: se compila e instala para tu usuario con un script, sin `sudo`.
+
+```bash
+git clone https://github.com/T013D0/Neon-Terminal.git
+cd Neon-Terminal
+./scripts/install-linux.sh
+```
+
+Necesitas Rust ([rustup](https://rustup.rs)) y un compilador de C (`build-essential` en Debian/Ubuntu, `gcc` en Fedora, `base-devel` en Arch). Queda en `~/.local/bin/neon`, con ícono y entrada en el menú de aplicaciones. Para actualizar: `git pull` y volver a correr el script. Para quitarlo: `./scripts/install-linux.sh --quitar`.
+
+En Linux no están lo que es propio de Windows: Mica/Acrylic, el modo Quake, el menú contextual del Explorador y las actualizaciones automáticas. Todo lo demás funciona igual, con bash como shell por defecto.
+
 ## Uso
 
 <div align="center">
@@ -354,7 +368,7 @@ assets/          logo, íconos, capas del instalador y la fuente
 - **WSL:** el prompt muestra git normalmente, pero la barra inferior del panel puede no hacerlo (usa el git de Windows sobre `\\wsl.localhost\…`).
 - **Mica y Acrylic** necesitan Windows 11 (22H2 o más nuevo). En Windows 10 el fondo se ve sólido.
 - **Notificaciones:** sin instalar (con el `.exe` suelto) salen como «Windows PowerShell»; con el instalador salen como Neon.
-- Para borrar la línea antes de escribir un comando del historial se usa `Esc` en PowerShell y cmd, y `Ctrl+E Ctrl+U` en bash. Con PSReadLine en modo Emacs o Vi, cambia `ProfileKind::clear_line` en `src/profiles.rs`.
+- Para borrar la línea antes de escribir un comando del historial se usa `Ctrl+Fin` `Ctrl+Inicio` en PowerShell y cmd, y `Ctrl+E Ctrl+U` en bash. Con PSReadLine en modo Emacs o Vi, cambia `ProfileKind::clear_line` en `src/profiles.rs`.
 - Sin ligaduras ni imágenes en la terminal. Al no usar la barra de título nativa no aparece el menú *Snap layouts* de Windows 11 (`Win+Z` y arrastrar a los bordes siguen funcionando).
 
 ## Desarrollo

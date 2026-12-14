@@ -394,7 +394,9 @@ impl App {
 
     /// Hay un repositorio configurado (o una dirección de prueba).
     fn update_enabled(&self) -> bool {
-        update::valid_repo(update::DEFAULT_REPO)
+        // Las actualizaciones traen el instalador de Windows; en Linux se
+        // actualiza volviendo a correr scripts/install-linux.sh.
+        cfg!(windows) && update::valid_repo(update::DEFAULT_REPO)
     }
 
     fn start_check(&mut self, ctx: &egui::Context, manual: bool) {
